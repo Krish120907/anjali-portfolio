@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
-import { FaGithub, FaEnvelope, FaLinkedin, FaHeart, FaCode, FaRocket } from 'react-icons/fa';
+import { FaGithub, FaEnvelope, FaLinkedin, FaHeart, FaCode, FaRocket, FaMapMarkerAlt } from 'react-icons/fa';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 function Footer() {
   const containerVariants = {
@@ -19,7 +21,7 @@ function Footer() {
     }
   };
 
-  const currentYear = new Date().getFullYear();
+  const currentYear = CURRENT_YEAR;
 
   return (
     <footer className="footer" role="contentinfo">

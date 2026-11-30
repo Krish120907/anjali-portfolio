@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaCode, FaGlobe, FaTrophy, FaMapMarkerAlt, FaServer, FaDatabase, FaUsers, FaRocket } from 'react-icons/fa';
+import { FaCode, FaMapMarkerAlt, FaRocket, FaGithub } from 'react-icons/fa';
 
 function Projects() {
   const containerVariants = {
@@ -95,7 +95,7 @@ function Projects() {
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
         >
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <motion.article
               key={project.id}
               className="project-card"
