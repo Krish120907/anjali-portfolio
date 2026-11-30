@@ -185,7 +185,7 @@ function Hero() {
                 className="code-line"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.8 + i * 0.15 }}
+                transition={{ delay: 0.8 }}
               >
                 <span className="keyword">const</span> developer = <span className="string">"Anjali Dhawade"</span>;
               </motion.div>
