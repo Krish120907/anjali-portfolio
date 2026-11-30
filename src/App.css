@@ -248,6 +248,12 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+.theme-toggle-btn {
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
 .hamburger {
   display: none;
   width: 44px;

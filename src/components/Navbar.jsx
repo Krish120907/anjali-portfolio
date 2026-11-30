@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { FaBars, FaTimes, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FaBars, FaTimes, FaGithub, FaLinkedin, FaEnvelope, FaMoon, FaSun } from 'react-icons/fa';
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -11,9 +11,15 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ];
 
-function Navbar({ style, ...props }) {
+function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') || 'light';
+    }
+    return 'light';
+  });
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -23,6 +29,25 @@ function Navbar({ style, ...props }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('theme', next);
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  };
 
   const scrollToSection = (href) => {
     const element = document.querySelector(href);
@@ -36,11 +61,9 @@ function Navbar({ style, ...props }) {
     <motion.nav
       ref={navRef}
       className={`navbar ${scrolled ? 'scrolled' : ''}`}
-      style={style}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      {...props}
     >
       <div className="nav-container">
         <motion.div
@@ -53,20 +76,10 @@ function Navbar({ style, ...props }) {
           <span className="logo-name">Anjali Dhawade</span>
         </motion.div>
 
-        <div className="nav-links-container">
-          <motion.ul
-            className={`nav-links ${isOpen ? 'open' : ''}`}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: isOpen ? 1 : 0, height: isOpen ? 'auto' : 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-          >
-            {navLinks.map((link, index) => (
-              <motion.li
-                key={link.href}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: isOpen ? 1 : 0, y: isOpen ? 0 : 20 }}
-                transition={{ delay: index * 0.05 + 0.1 }}
-              >
+        <div className={`nav-links-container ${isOpen ? 'open' : ''}`}>
+          <ul className="nav-links">
+            {navLinks.map((link) => (
+              <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={(e) => {
@@ -77,25 +90,29 @@ function Navbar({ style, ...props }) {
                 >
                   {link.label}
                 </a>
-              </motion.li>
+              </li>
             ))}
-            <motion.li
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: isOpen ? 1 : 0, y: isOpen ? 0 : 20 }}
-              transition={{ delay: 0.4 }}
-              className="nav-social"
-            >
+            <li className="nav-social">
               <a href="https://github.com/anjali-d12" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
-                <FaGithub size={20} />
+                <FaGithub size={18} />
               </a>
               <a href="mailto:dhawadeanjali59@gmail.com" className="social-link" aria-label="Email">
-                <FaEnvelope size={20} />
+                <FaEnvelope size={18} />
               </a>
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
-                <FaLinkedin size={20} />
+                <FaLinkedin size={18} />
               </a>
-            </motion.li>
-          </motion.ul>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="social-link theme-toggle-btn"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {theme === 'dark' ? <FaSun size={18} /> : <FaMoon size={18} />}
+              </button>
+            </li>
+          </ul>
         </div>
 
         <motion.button
