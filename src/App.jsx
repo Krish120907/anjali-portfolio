@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef } from 'react';
+import './App.css';
 
 function App() {
   const { scrollYProgress } = useScroll();
