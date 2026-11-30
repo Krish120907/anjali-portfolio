@@ -94,7 +94,6 @@ function Footer() {
                 <li><a href="mailto:dhawadeanjali59@gmail.com">Email Me</a></li>
                 <li><a href="https://github.com/anjali-d12" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                 <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="tel:+917498060704">Call Me</a></li>
               </ul>
             </div>
             <div className="footer-column">

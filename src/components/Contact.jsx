@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaPhone, FaPaperPlane, FaCheckCircle, FaUser } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaUser } from 'react-icons/fa';
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -52,13 +52,6 @@ function Contact() {
       href: 'https://linkedin.com',
       color: '#0a66c2',
       external: true
-    },
-    {
-      icon: FaPhone,
-      title: 'Phone',
-      value: '+91 74980 60704',
-      href: 'tel:+917498060704',
-      color: '#10b981'
     },
     {
       icon: FaMapMarkerAlt,
