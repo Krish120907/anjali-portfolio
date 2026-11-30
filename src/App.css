@@ -762,6 +762,102 @@ body {
   color: var(--accent);
 }
 
+/* Languages Spoken Section */
+.languages-spoken-section {
+  margin-top: 60px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+.languages-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 36px;
+}
+
+.languages-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.languages-subtitle {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.language-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.language-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.language-card:hover::before {
+  opacity: 1;
+}
+
+.language-card:hover {
+  border-color: var(--accent-border);
+}
+
+.language-flag {
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.language-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.language-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  margin-bottom: 12px;
+}
+
+.language-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
 .education-timeline {
   position: relative;
   padding-left: 40px;
@@ -2089,6 +2185,10 @@ body {
   .summary-stats {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .languages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -2226,6 +2326,10 @@ body {
 
   .contact-form-card {
     padding: 24px;
+  }
+
+  .languages-grid {
+    grid-template-columns: 1fr;
   }
 }
 

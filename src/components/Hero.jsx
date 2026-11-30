@@ -99,8 +99,8 @@ function Hero() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="stat-number">3</span>
-              <span className="stat-label">Languages</span>
+              <span className="stat-number">4</span>
+              <span className="stat-label">Languages Spoken</span>
             </motion.div>
             <motion.div 
               className="stat"

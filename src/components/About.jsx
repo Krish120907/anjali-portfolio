@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaUser, FaGraduationCap, FaHeart, FaBrain, FaUsers, FaSeedling } from 'react-icons/fa';
+import { FaUser, FaGraduationCap, FaHeart, FaBrain, FaUsers, FaSeedling, FaLanguage } from 'react-icons/fa';
 
 function About() {
   const containerVariants = {
@@ -41,6 +41,33 @@ function About() {
     { icon: FaHeart, label: 'Painting & Drawing' },
     { icon: FaSeedling, label: 'Exploring New Technologies' },
     { icon: FaBrain, label: 'Problem Solving' },
+  ];
+
+  const spokenLanguages = [
+    {
+      name: 'English',
+      badge: 'Professional',
+      desc: 'Fluent technical communication, documentation, and academic discussions',
+      flag: '🇬🇧'
+    },
+    {
+      name: 'Hindi',
+      badge: 'Native / Fluent',
+      desc: 'Conversational and written proficiency with native comfort',
+      flag: '🇮🇳'
+    },
+    {
+      name: 'Marathi',
+      badge: 'Mother Tongue',
+      desc: 'Native language with complete fluency in speaking, reading, and writing',
+      flag: '🇮🇳'
+    },
+    {
+      name: 'Japanese',
+      badge: 'JLPT N5',
+      desc: 'Basic conversational phrases, Hiragana, Katakana, and foundational Kanji',
+      flag: '🇯🇵'
+    }
   ];
 
   return (
@@ -172,6 +199,44 @@ function About() {
               </motion.div>
             </motion.div>
           </motion.div>
+        </motion.div>
+
+        <motion.div 
+          className="languages-spoken-section"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+        >
+          <div className="languages-header">
+            <span className="section-tag">
+              <FaLanguage style={{ marginRight: '6px', verticalAlign: 'middle' }} />
+              Communication
+            </span>
+            <h3 className="languages-title">Languages Spoken</h3>
+            <p className="languages-subtitle">
+              Multilingual proficiency enabling clear communication, collaboration, and cross-cultural learning
+            </p>
+          </div>
+
+          <div className="languages-grid">
+            {spokenLanguages.map((lang) => (
+              <motion.div
+                key={lang.name}
+                className="language-card"
+                variants={cardVariants}
+                whileHover={{ y: -6, boxShadow: 'var(--shadow-xl)' }}
+                transition={{ duration: 0.3 }}
+              >
+                <span className="language-flag" role="img" aria-label={lang.name}>
+                  {lang.flag}
+                </span>
+                <h4 className="language-name">{lang.name}</h4>
+                <span className="language-badge">{lang.badge}</span>
+                <p className="language-desc">{lang.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
